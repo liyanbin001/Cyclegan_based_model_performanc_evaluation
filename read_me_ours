@@ -1,0 +1,6 @@
+1. To change the image size from (200, 200) to (521, 256), the following modifications need to be made:
+  1) base_dataset.py   line 87  osize = [256, 256] --> osize = [256, 512]
+  2) base_options.py   line 46  parser.add_argument('--load_size', type=int, default=(200,200), help='scale images to this size')
+                            --> parser.add_argument('--load_size', type=int, default=(256,512), help='scale images to this size')
+  3) base_options.py   line 47  parser.add_argument('--load_size', type=int, default=(200,200), help='scale images to this size')
+                            --> parser.add_argument('--load_size', type=int, default=(256,512), help='scale images to this size')

@@ -1,0 +1,16 @@
+.idea/
+__pycache__/
+*.pyc
+venv/
+Auto_eval/ablation_result/
+Auto_eval/dataset/
+Auto_eval/models/
+Auto_eval/results/
+Auto_eval/results_gen/
+AutoEvalDataGen/
+checkpoints/
+datasets/
+evaluation_results/
+results_gen/
+temp_gen_overwrite_buffer/
+Worst_results/
