@@ -1,4 +1,5 @@
 import os
+import shutil
 import torch
 import torch.nn as nn
 from torchvision import models, transforms
@@ -23,17 +24,31 @@ except ImportError:
 # ==========================================
 CONFIG = {
     'gpu_ids': '0',
-    'cls_model_path': 'Auto_eval/models/best_model_stage0.pth',
-    'ckpt_dir': 'checkpoints/HXQZM_0_0.7_cyclegan_disque',
-    'source_root': 'Auto_eval/dataset/HXQ_SPLIT/Stage0/test',
-    'target_root': 'Auto_eval/dataset/HXQ_SPLIT/0.700/test',
+    'cls_model_path': './Auto_eval/models/best_model_RSDD_stage_4.pth',
+    'ckpt_dir': './checkpoints/Rsdd3_cyclegan_disque_youhua1_idt_que_256_0.5_0.01_0.5',
+    'source_root': '/home/liweifeng/PycharmProjects/Datasets/RSDD_stage/4/test/',
+    'target_root': '/home/liweifeng/PycharmProjects/Datasets/RSDD_stage/3/test/',
     'temp_save_dir': 'temp_gen_overwrite_buffer',
-    'result_txt': 'evaluation_results_cyclegan_0.7_with_metrics_disque.txt',
-    'num_classes': 5,
+    'result_txt': './evaluation_results_cyclegan_Rsdd3_cyclegan_disque_youhua1_idt_que_256_0.5_0.01_0.5',
+    'num_classes': 2,
     'batch_size_cls': 32,
     # Index of the 'Normal' class to calculate specific W-distance for (Auto-detected later)
     'normal_class_name': 'normal'
 }
+
+# CONFIG = {
+#     'gpu_ids': '0',
+#     'cls_model_path': './Auto_eval/models/best_model_stage0.pth',
+#     'ckpt_dir': './checkpoints/HXQZM_0_0.3_cyclegan_disque_youhua1_idt_que_256_lam_feat_0.01_idt_1.0',
+#     'source_root': './Auto_eval/dataset/HXQ_SPLIT/Stage0/test2/',
+#     'target_root': './Auto_eval/dataset/HXQ_SPLIT/0.300/test',
+#     'temp_save_dir': 'temp_gen_overwrite_buffer',
+#     'result_txt': './evaluation_results_cyclegan_0.3_with_metrics_disque_youhua1_idt_que_256_lam_feat_0.01_idt_1.0_test2.txt',
+#     'num_classes': 5,
+#     'batch_size_cls': 32,
+#     # Index of the 'Normal' class to calculate specific W-distance for (Auto-detected later)
+#     'normal_class_name': 'normal'
+# }
 
 CLASSES = sorted(
     [d for d in os.listdir(CONFIG['source_root']) if os.path.isdir(os.path.join(CONFIG['source_root'], d))])
@@ -114,14 +129,21 @@ def load_generator(ckpt_path, device):
 # 3. Helpers
 # ==========================================
 
+# gen_transforms = transforms.Compose([
+#     transforms.Resize((256, 512)), transforms.ToTensor(), transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
+# ])
+# cls_transforms = transforms.Compose([
+#     transforms.Resize((256, 512)), transforms.ToTensor(),
+#     transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
+# ])
+
 gen_transforms = transforms.Compose([
-    transforms.Resize((256, 512)), transforms.ToTensor(), transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
+    transforms.Resize((64, 64)), transforms.ToTensor(), transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
 ])
 cls_transforms = transforms.Compose([
-    transforms.Resize((256, 512)), transforms.ToTensor(),
+    transforms.Resize((64, 64)), transforms.ToTensor(),
     transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
 ])
-
 
 def tensor2im(input_image, imtype=np.uint8):
     if isinstance(input_image, torch.Tensor):
@@ -214,6 +236,15 @@ def compute_accuracy(probs, labels, num_classes):
 
 def run_evaluation_loop():
     device = torch.device(f"cuda:{CONFIG['gpu_ids']}" if torch.cuda.is_available() else "cpu")
+
+    temp_dir = CONFIG['temp_save_dir']
+    if os.path.exists(temp_dir):
+        print(f">>> Clearing temporary directory: {temp_dir}")
+        shutil.rmtree(temp_dir)
+
+    os.makedirs(temp_dir, exist_ok=True)
+    print(f">>> Temporary directory ready: {temp_dir}")
+    # ==========================================
 
     # Identify index for 'Normal' class
     if CONFIG['normal_class_name'] in CLASSES:

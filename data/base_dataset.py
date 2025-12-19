@@ -84,7 +84,8 @@ def get_transform(opt, params=None, grayscale=False, method=transforms.Interpola
         transform_list.append(transforms.Grayscale(1))
     if 'resize' in opt.preprocess:
         # osize = [opt.load_size, opt.load_size]
-        osize = [256, 512]
+        # osize = [256, 512]
+        osize = [64, 64]
 
         transform_list.append(transforms.Resize(osize, method))
     elif 'scale_width' in opt.preprocess:

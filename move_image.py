@@ -4,11 +4,11 @@ import shutil
 
 # ================= Configuration =================
 # Source data root directory (Structure: .../test/dirty/1.200/)
-SOURCE_ROOT = './AutoEvalDataGen/HXQ_SPLIT/gen_0_to_0.700_85_test1/'
+SOURCE_ROOT = './AutoEvalDataGen/HXQ_SPLIT/gen_0_to_0.700_430_test2/'
 
 # Target output root directory (Structure: .../0_0.500/test/1.200/dirty/)
 # The 'obj' (alpha value) will be appended to this path
-TARGET_BASE = './AutoEvalDataGen/HXQ_SPLIT/test_acc/test_0_to_0.700_85_test1/'
+TARGET_BASE = './AutoEvalDataGen/HXQ_SPLIT/test_acc/test_0_to_0.700_430_test2/'
 
 # List of all categories to process
 CATEGORIES = ['dirty', 'inclusion', 'normal', 'scratch', 'yashang']

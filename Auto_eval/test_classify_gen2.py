@@ -8,12 +8,12 @@ import sys
 import numpy as np
 # ================= Configuration Parameters =================
 # Base directory path (excluding the final numeric folder)
-BASE_DIR = '../AutoEvalDataGen/HXQ_SPLIT/test_acc/test_0_to_0.700_85_test1'
+BASE_DIR = '../AutoEvalDataGen/HXQ_SPLIT/test_acc/test_0_to_0.700_430_test2'
 
 # Path to the trained model weights
 MODEL_PATH = './models/best_model_stage0.pth'
 # Path to save the result summary text file
-OUTPUT_FILE = 'results_gen/accuracy_summary_HXQ_SPLIT_Range_test_0_to_0.700_85_test1.txt'
+OUTPUT_FILE = 'results_gen/accuracy_summary_HXQ_SPLIT_Range_test_0_to_0.700_430_test2.txt'
 
 NUM_CLASSES = 5
 IMG_HEIGHT = 256

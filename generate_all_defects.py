@@ -245,7 +245,7 @@ def run_batch_generation(
 if __name__ == '__main__':
     # --- A. Weights and Direction Vector Config ---
     # Trained model weights
-    CKPT_PATH = 'checkpoints/HXQZM_0_0.7_cyclegan/85_net_G_A.pth'
+    CKPT_PATH = 'checkpoints/HXQZM_0_0.7_cyclegan_disque_youhua1_idt_que_256_lam_feat_0.01_idt_1.0/430_net_G_A.pth'
 
     # "Clean" normal samples for direction calculation
     # Source domain normal samples (Stage 0 Normal)
@@ -257,10 +257,10 @@ if __name__ == '__main__':
     # Root directory for input data (Should contain folders: normal, inclusion, scratch, yashang, dirty)
     # E.g., if your path is: ./Auto_eval/dataset/HXQ_SPLIT/Stage0/test1/yashang/
     # Then fill in: ./Auto_eval/dataset/HXQ_SPLIT/Stage0/test1/
-    INPUT_ROOT_DIR = './Auto_eval/dataset/HXQ_SPLIT/Stage0/test1/'
+    INPUT_ROOT_DIR = './Auto_eval/dataset/HXQ_SPLIT/Stage0/test2/'
 
     # Root directory for saving results
-    OUTPUT_ROOT_DIR = 'AutoEvalDataGen/HXQ_SPLIT/gen_0_to_0.700_85_test1/'
+    OUTPUT_ROOT_DIR = 'AutoEvalDataGen/HXQ_SPLIT/gen_0_to_0.700_430_test2/'
 
     # --- C. Execution Parameters ---
     # Define defect types to process

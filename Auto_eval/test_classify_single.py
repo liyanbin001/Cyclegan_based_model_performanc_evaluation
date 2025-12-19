@@ -6,9 +6,13 @@ import numpy as np
 from sklearn.metrics import confusion_matrix, classification_report  # �������� scikit-learn
 
 # ================= Configuration Parameters =================
-TEST_DIR = '../AutoEvalDataGen/HXQ_SPLIT/test_acc/test_0_to_0.700_200/0.000'
+TEST_DIR = '../AutoEvalDataGen/HXQ_SPLIT/test_acc/test_0_to_0.700_430_test2/0.000'
 MODEL_PATH = './models/best_model_stage0.pth'
-OUTPUT_FILE = 'results/prediction_results_HXQ_SPLIT_0_to_0.700_200_0.000.txt'
+OUTPUT_FILE = 'results/prediction_results_HXQ_SPLIT_0_to_0.700_430_0.000.txt'
+
+# TEST_DIR = '/home/liweifeng/PycharmProjects/Datasets/RSDD_stage/1/test'
+# MODEL_PATH = './models/best_model_RSDD_stage_4.pth'
+# OUTPUT_FILE = 'results/prediction_results_RSDD_stage_3.txt'
 
 NUM_CLASSES = 5
 IMG_HEIGHT = 256

@@ -161,7 +161,7 @@ def plot_training_history(history):
     plt.legend()
 
     plt.tight_layout()
-    plt.savefig('training_result.png')  # Save the training plot
+    plt.savefig('training_result_HXQ_SPLIT.png')  # Save the training plot
     plt.show()
 
 
